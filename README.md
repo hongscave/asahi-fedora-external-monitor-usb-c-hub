@@ -1,3 +1,8 @@
+# Preface - This Part is Hand Written
+
+I installed Fedora Asahi through their official installer.  But external monitor via USB-C didn't work.  I searched online and found a comment on Reddit that guided me on a github repo using fairydust kernel can make it work.  Though it doesn't really work fully, after a reboot, with the cable already plugged in, the external monitor won't work.  I had to replug it everytime the laptop is rebooted.  So I created this fix (along with other minor fixes) with the help of DeepSeek.  It is stable enough as I've been using it as daily drive.  So far so good.  Here are the scripts and details.  Feel free to use it.  I have a M2 MacBook Air with 24GB Ram, 1TB storage.
+
+
 # External Monitor + USB-C Hub on Fedora Asahi (Apple M2 MacBook Air)
 
 Working notes, fixes, and scripts for using a **USB-C DisplayPort monitor with a
