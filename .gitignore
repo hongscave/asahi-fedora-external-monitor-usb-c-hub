@@ -1,0 +1,10 @@
+# Local backups and generated build artifacts
+*.bak
+*.bak.*
+*.pre-fix-backup
+uboot.env.pre-fix-backup
+ollama-src-*/
+build/
+out/
+__pycache__/
+*.pyc

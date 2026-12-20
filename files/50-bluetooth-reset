@@ -1,0 +1,76 @@
+#!/bin/bash
+# Recover the Broadcom BCM4377 (hci0) Bluetooth controller after suspend/resume.
+# The BCM4377 can hit a firmware timeout on resume and stay at "Powered: no"
+# until the controller is reset. Only reset when BlueZ reports it not powered.
+
+ACTION="$1"
+PHASE="$2"
+LOG_TAG="50-bluetooth-reset"
+
+case "$PHASE" in
+    suspend|hibernate|hybrid-sleep|suspend-then-hibernate)
+        ;;
+    *)
+        exit 0
+        ;;
+esac
+
+[ "$ACTION" = "post" ] || exit 0
+
+log() { logger -t "$LOG_TAG" -- "$*"; }
+
+# If rfkill has the adapter soft-blocked, the user or a power policy turned it
+# off on purpose; resetting it would fight that.
+if command -v rfkill >/dev/null 2>&1 && \
+   rfkill list bluetooth 2>/dev/null | grep -q "Soft blocked: yes"; then
+    exit 0
+fi
+
+# Wait up to 15 seconds for the adapter and bluetoothd to come back. A healthy
+# resume reaches "Powered: yes" well inside that window and the hook exits
+# without touching the controller.
+powered=""
+for _ in $(seq 1 15); do
+    if [ -d /sys/class/bluetooth/hci0 ] && command -v bluetoothctl >/dev/null 2>&1; then
+        if bluetoothctl show 2>/dev/null | grep -q "Powered: yes"; then
+            powered="yes"
+            break
+        fi
+    fi
+    sleep 1
+done
+
+[ "$powered" = "yes" ] && exit 0
+
+if [ ! -e /sys/class/bluetooth/hci0/reset ]; then
+    log "hci0 reset attribute not found; leaving Bluetooth alone"
+    exit 0
+fi
+
+log "hci0 not powered after $PHASE; resetting BCM4377"
+if printf '1\n' > /sys/class/bluetooth/hci0/reset 2>/dev/null; then
+    sleep 5
+    if bluetoothctl show 2>/dev/null | grep -q "Powered: yes"; then
+        log "hci0 recovered after reset"
+        exit 0
+    fi
+    log "hci0 still not powered after reset"
+else
+    log "writing to /sys/class/bluetooth/hci0/reset failed"
+fi
+
+# Fallback: reload the driver only if it is loaded as a module.
+if lsmod | grep -q '^hci_bcm4377 '; then
+    log "reloading hci_bcm4377 module"
+    modprobe -r hci_bcm4377 2>/dev/null
+    sleep 2
+    modprobe hci_bcm4377 2>/dev/null
+    sleep 5
+    if bluetoothctl show 2>/dev/null | grep -q "Powered: yes"; then
+        log "hci0 recovered after module reload"
+    else
+        log "hci0 still not powered after module reload"
+    fi
+fi
+
+exit 0
