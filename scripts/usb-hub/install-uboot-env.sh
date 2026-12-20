@@ -91,7 +91,7 @@ sha256sum "$DST" "$ENVSRC"
 echo
 echo "U-Boot package: $(rpm -q uboot-images-armv8 2>/dev/null || echo unknown)"
 echo
-echo "Reboot with the monitor attached. U-Boot runs 'usb stop' before booting"
+echo "Reboot with the monitor attached to the USB-C port closest to the trackpad (front-most). U-Boot runs 'usb stop' before booting"
 echo "Linux, so the hub should enumerate at boot without a replug."
 echo
 echo "Rollback: sudo rm -f /boot/efi/uboot.env && sudo reboot"

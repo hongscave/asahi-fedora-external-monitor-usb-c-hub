@@ -3,6 +3,8 @@ MIT License
 Copyright (c) 2026 external-monitor-with-usb-c-hub contributors
 
 Portions of this repository are derived from
+bharambetejas/asahi-fairydust-display
+(https://github.com/bharambetejas/asahi-fairydust-display) and
 asahi-fairydust-hdmi-suspend-fix by Tejas Bharambe
 (https://github.com/rgvxsthi/asahi-fairydust-hdmi-suspend-fix),
 Copyright (c) 2026 Tejas Bharambe, and are used under the MIT License.

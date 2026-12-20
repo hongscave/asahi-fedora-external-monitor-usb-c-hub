@@ -45,7 +45,7 @@ Restore USB-C external display output now, make it survive Fedora kernel updates
 
 ### Task 1. Restore the external display immediately (no rebuild)
 
-1. Connect the monitor to the USB-C port used by fairydust for `j413` (only one USB-C port drives display) and keep it connected during boot.
+1. Connect the monitor to the **USB-C port closest to the trackpad** (the front-most USB-C port; this is the port used by fairydust for `j413` — only one USB-C port drives display) and keep it connected during boot.
 2. Point `/boot/dtb` at the installed fairydust DTBs using a **relative** target (as Fedora writes it, `/boot` is its own partition): `dtbs/<kver>`.
 3. Run `sudo update-m1n1` to rebake m1n1's `boot.bin` from that directory.
 4. Reboot with the monitor attached. KDE Wayland should bring up DP-1 automatically; no xrandr/display script is needed.

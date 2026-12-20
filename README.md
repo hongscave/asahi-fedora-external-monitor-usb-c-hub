@@ -16,13 +16,25 @@ The goal is a normal daily-driver experience:
 - Ollama/Kilo embeddings stay loaded on the GPU instead of stalling and heating
   the machine.
 
+> **Monitor port:** plug the monitor into the **USB-C port closest to the
+> trackpad** (the front-most USB-C port). On this M2 Air only that port is wired
+> for DisplayPort by the fairydust DTS; the other USB-C port does not drive an
+> external display.
+
 This is a collection of configurations and scripts that worked on one machine.
 Read the risks before applying it to yours.
+
+Built on the original [bharambetejas/asahi-fairydust-display](https://github.com/bharambetejas/asahi-fairydust-display)
+by Tejas Bharambe and its maintained fork
+[rgvxsthi/asahi-fairydust-hdmi-suspend-fix](https://github.com/rgvxsthi/asahi-fairydust-hdmi-suspend-fix);
+see [Credits](#credits).
 
 ## Tested configuration
 
 - Hardware: Apple M2 MacBook Air 13" (`apple,j413`), external USB-C monitor with
   DisplayPort alt-mode and a built-in Realtek RTS5411 USB2 hub (`0bda:5411`)
+- Monitor port: **USB-C port closest to the trackpad** (front-most USB-C port);
+  this is the only port wired for DisplayPort in the fairydust DTS
 - OS: Fedora Asahi Remix 45, KDE Plasma, Wayland
 - Kernel: custom fairydust build `7.3.8-fairydust-fairydust` (Linux 7.3.8,
   built from the fairydust branch with patch 0001 HDMI resume fix)
@@ -59,8 +71,10 @@ working on the next boot. `96-fairydust-pin-default.install` runs after
 `95-set-boot-entry.install`, restores the fairydust GRUB default,
 repoints `/boot/dtb` (relative `dtbs/<kver>`) and reruns `update-m1n1`.
 
-Only **one** USB-C port is wired for DisplayPort by the fairydust DTS hack. Use
-that port for the monitor.
+Only **one** USB-C port is wired for DisplayPort by the fairydust DTS hack: the
+**USB-C port closest to the trackpad** (the front-most USB-C port). Connect the
+monitor there; the other USB-C port will not drive the external display even
+when the kernel and DTB are correct.
 
 ### 2. Monitor USB hub: U-Boot handoff workaround
 
@@ -174,15 +188,20 @@ repo; kernel changes are not the Ollama performance lever.
 ```
 
 `vendor/asahi-fairydust-hdmi-suspend-fix/` is copied from
-[rgvxsthi/asahi-fairydust-hdmi-suspend-fix](https://github.com/rgvxsthi/asahi-fairydust-hdmi-suspend-fix)
-and keeps its MIT license.
+[rgvxsthi/asahi-fairydust-hdmi-suspend-fix](https://github.com/rgvxsthi/asahi-fairydust-hdmi-suspend-fix),
+the maintained fork of
+[bharambetejas/asahi-fairydust-display](https://github.com/bharambetejas/asahi-fairydust-display)
+by Tejas Bharambe, and keeps its MIT license. The original repository contains
+the initial build script and patches; the fork adds the HDMI resume patch, the
+DTB/pin hook, and build fixes.
 
 ## Prerequisites
 
 - Fedora Asahi Remix on Apple Silicon (tested on M2 Air `j413`; other Apple
   chips may differ in DTS names, PD controller addresses, and USB topology).
 - Root access via `sudo`; a USB-C monitor with DisplayPort alt-mode (and hub).
-- The monitor connected to the USB-C port wired for DisplayPort.
+- The monitor connected to the **USB-C port closest to the trackpad**
+  (front-most port), which is the port wired for DisplayPort.
 - For the kernel step: the fairydust build prerequisites (`gcc`, `make`,
   `flex`, `bison`, `bc`, `perl`, `openssl-devel`, `elfutils-libelf-devel`,
   `dwarves`, `dtc`, `python3`, kernel build deps as needed by the builder).
@@ -378,6 +397,25 @@ removing it fails or breaks the metapackage.
   <https://github.com/rgvxsthi/asahi-fairydust-hdmi-suspend-fix>
 - AsahiLinux/linux#554 (USB device attached at boot not enumerated):
   <https://github.com/AsahiLinux/linux/issues/554>
+
+## Credits
+
+- **Original project:** [bharambetejas/asahi-fairydust-display](https://github.com/bharambetejas/asahi-fairydust-display)
+  by **Tejas Bharambe** — the original fairydust build script, patches, and
+  approach for USB-C external displays on Fedora Asahi (MIT License). This
+  repository is a follow-up that builds on that work.
+- **Maintained fork (vendored here):** [rgvxsthi/asahi-fairydust-hdmi-suspend-fix](https://github.com/rgvxsthi/asahi-fairydust-hdmi-suspend-fix)
+  by **Tejas Bharambe** — adds the DP2HDMI resume reconnect patch (0001), the
+  `96-fairydust-pin-default.install` DTB/GRUB pin hook, the uninstaller, and
+  build fixes (MIT License).
+- **Asahi Linux team** (marcan, Sven Peter, Janne Grunau, and contributors) for
+  the kernel, the `fairydust` branch, m1n1, and the Apple Silicon drivers.
+- **U-Boot xHCI fix:** `u-boot/u-boot@d610f703f937` (`DM_FLAG_ACTIVE_DMA` on
+  `xhci_dwc3`), and the reporters in
+  [AsahiLinux/linux#554](https://github.com/AsahiLinux/linux/issues/554) who
+  documented the `uboot.env` workaround.
+- **Fedora Asahi Remix** packaging and community for `uboot-images-armv8`, m1n1
+  and kernel-install integration.
 
 ## License
 

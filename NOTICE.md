@@ -6,12 +6,18 @@ Remix (Apple M2 MacBook Air 13", `apple,j413`).
 
 ## Upstream and third-party work
 
+- **Original fairydust project:**
+  [bharambetejas/asahi-fairydust-display](https://github.com/bharambetejas/asahi-fairydust-display)
+  by **Tejas Bharambe** — original builder script, patches, and documentation
+  for USB-C external displays on Fedora Asahi (MIT License, Copyright (c) 2026
+  Tejas Bharambe). This repository builds on that work.
 - **fairydust kernel / USB-C DisplayPort support:** Asahi Linux fairydust
   branches. The vendored builder and patches under
   `vendor/asahi-fairydust-hdmi-suspend-fix/` come from
   [rgvxsthi/asahi-fairydust-hdmi-suspend-fix](https://github.com/rgvxsthi/asahi-fairydust-hdmi-suspend-fix)
-  (MIT License, Copyright (c) 2026 Tejas Bharambe), which in turn is based on
-  `asahi-fairydust-display-main`. Do not remove its `LICENSE` file.
+  (MIT License, Copyright (c) 2026 Tejas Bharambe), a fork of the original
+  project that adds the HDMI resume fix, the `96-fairydust-pin-default.install`
+  hook, and build fixes. Do not remove its `LICENSE` file.
 - **USB hub boot issue / U-Boot workaround:**
   [AsahiLinux/linux#554](https://github.com/AsahiLinux/linux/issues/554).
   U-Boot fix: `u-boot/u-boot@d610f703f937` (`DM_FLAG_ACTIVE_DMA` on

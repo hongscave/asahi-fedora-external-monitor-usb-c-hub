@@ -74,7 +74,7 @@ echo "pin record: $(cat /etc/kernel/fairydust-pinned-kernel)"
 ls -l /boot/dtb /boot/vmlinuz-"$KVER" /etc/kernel/install.d/96-fairydust-pin-default.install
 df -h /boot
 echo
-echo "Reboot with the USB-C monitor attached, then verify:"
+echo "Reboot with the monitor attached to the USB-C port closest to the trackpad (front-most), then verify:"
 echo "  cat /proc/device-tree/soc/dcp@271c00000/status"
 echo "  grep -r displayport /proc/device-tree"
 echo "  cat /sys/class/drm/card*-DP-1/status"
